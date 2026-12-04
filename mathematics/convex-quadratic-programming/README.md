@@ -1,5 +1,22 @@
 # 凸二次計画の実装と検証
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#convex-qp)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[convex_qp_kkt_duality_textbook_lab.py](experiments/convex_qp_kkt_duality_textbook_lab.py)
+
+リポジトリのルートで、各テーマの`requirements.txt`に合わせた環境を用意して実行します。
+
+```bash
+python mathematics/convex-quadratic-programming/experiments/convex_qp_kkt_duality_textbook_lab.py
+```
+
+図はテーマ内の`results/<スクリプト名>/`へ保存します。保存先は環境変数`LEARNING_OUTPUT_DIR`で変更でき、対話表示は`LEARNING_SHOW_PLOTS=1`で有効にできます。
+
 3つの線形不等式で囲まれた領域に点を直交射影する問題を通じて、凸二次計画の主問題、双対問題、KKT条件を学んだ記録です。添付Notebookで扱う教科書の付録A.2、例題A.2・A.3をもとに、主問題と双対問題をSciPyのSLSQPで個別に解きます。
 
 [実行結果付きNotebook](notebooks/convex_qp_kkt_duality_textbook_lab.ipynb)

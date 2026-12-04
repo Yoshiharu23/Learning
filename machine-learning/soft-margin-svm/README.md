@@ -1,5 +1,22 @@
 # 線形ソフトマージンSVMの実装と検証
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#soft-margin-svm)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[soft_margin_svm_study_lab.py](experiments/soft_margin_svm_study_lab.py)
+
+リポジトリのルートで、各テーマの`requirements.txt`に合わせた環境を用意して実行します。
+
+```bash
+python machine-learning/soft-margin-svm/experiments/soft_margin_svm_study_lab.py
+```
+
+図はテーマ内の`results/<スクリプト名>/`へ保存します。保存先は環境変数`LEARNING_OUTPUT_DIR`で変更でき、対話表示は`LEARNING_SHOW_PLOTS=1`で有効にできます。
+
 直線では完全に分離できないデータを使い、ソフトマージンSVMを実装した学習記録です。スラック変数がヒンジ損失に対応することを確認し、SciPyのSLSQPで主問題と双対問題を個別に解きます。scikit-learnの線形 `SVC` で正則化パラメータ $C$ を変え、マージンと違反数を比較します。
 
 [実行結果付きNotebook](notebooks/soft_margin_svm_study_lab.ipynb)

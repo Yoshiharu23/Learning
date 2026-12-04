@@ -1,5 +1,16 @@
 # 世界モデル2025：物体中心表現と意味・位置分離の実装・評価
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#world-model)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[SlotAttention_MOVi_A.py](experiments/SlotAttention_MOVi_A.py) / [SAVi_MOVi_A_baseline.py](experiments/SAVi_MOVi_A_baseline.py) / [SAVi_MOVi_A_disentangled.py](experiments/SAVi_MOVi_A_disentangled.py)
+
+GPU実験のPython版は元コードのスナップショットです。依存ライブラリ・データ・保存先・評価関数の注意点は[再現性の記録](REPRODUCIBILITY.md)を確認してください。今回の移行で再学習は行っていません。
+
 世界モデル2025の最終課題として、動画中の物体を時間方向に同じ対象として扱うための表現を検討したプロジェクトです。
 Slot AttentionからSAVi型の動画モデルへ拡張し、さらにスロット表現を意味（identityを担わせたい成分）と位置（pose）に分けるモデルを実装しました。
 

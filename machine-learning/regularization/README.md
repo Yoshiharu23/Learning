@@ -1,5 +1,22 @@
 # RidgeとLasso：正則化の実装・可視化・交差検証
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#regularization)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[ridge_lasso_regularization.py](experiments/ridge_lasso_regularization.py)
+
+リポジトリのルートで、各テーマの`requirements.txt`に合わせた環境を用意して実行します。
+
+```bash
+python machine-learning/regularization/experiments/ridge_lasso_regularization.py
+```
+
+図はテーマ内の`results/<スクリプト名>/`へ保存します。保存先は環境変数`LEARNING_OUTPUT_DIR`で変更でき、対話表示は`LEARNING_SHOW_PLOTS=1`で有効にできます。
+
 『統計的機械学習の数理100問 with Python』の第5章「正則化」を中心に、RidgeとLassoを数式から実装し、係数の変化と予測誤差を確かめた学習記録です。
 Ridgeは連立方程式を解く形で、Lassoはソフト閾値を使う座標降下法として実装しました。
 係数パス・劣微分・制約領域を図にし、交差検証によるλの選択と、人工データでのテスト評価まで行っています。

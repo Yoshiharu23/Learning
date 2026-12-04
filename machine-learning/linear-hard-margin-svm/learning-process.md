@@ -1,5 +1,22 @@
 # ハードマージンSVMの学習過程を追う
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#svm-learning-process)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[hard_margin_svm_learning_process.py](experiments/hard_margin_svm_learning_process.py)
+
+リポジトリのルートで、各テーマの`requirements.txt`に合わせた環境を用意して実行します。
+
+```bash
+python machine-learning/linear-hard-margin-svm/experiments/hard_margin_svm_learning_process.py
+```
+
+図はテーマ内の`results/<スクリプト名>/`へ保存します。保存先は環境変数`LEARNING_OUTPUT_DIR`で変更でき、対話表示は`LEARNING_SHOW_PLOTS=1`で有効にできます。
+
 線形分離可能な10点に対して、双対係数を2つずつ更新する教材用のペア座標上昇法を実装した記録です。最適解に至るまで、係数・目的関数・決定境界がどう変わるかを観察します。
 
 [実行結果付きNotebook](notebooks/hard_margin_svm_learning_process.ipynb) / [ハードマージンSVMの学習記録へ](README.md)
