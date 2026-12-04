@@ -1,5 +1,22 @@
 # パーセプトロンの幾何・更新則・収束
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#perceptron)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[perceptron_geometry_convergence_gradient_lab.py](experiments/perceptron_geometry_convergence_gradient_lab.py)
+
+リポジトリのルートで、各テーマの`requirements.txt`に合わせた環境を用意して実行します。
+
+```bash
+python machine-learning/perceptron/experiments/perceptron_geometry_convergence_gradient_lab.py
+```
+
+図はテーマ内の`results/<スクリプト名>/`へ保存します。保存先は環境変数`LEARNING_OUTPUT_DIR`で変更でき、対話表示は`LEARNING_SHOW_PLOTS=1`で有効にできます。
+
 決定境界までの距離とパーセプトロンの更新則を導出し、2次元の人工データで数値と図を照合した学習記録です。5点の学習を1点ずつ追跡し、収束定理の上界と実際の更新回数を比較しました。最後に、グラム行列を使って双対形式でも同じ学習を再現しました。
 
 [実行結果付きNotebook](notebooks/perceptron_geometry_convergence_gradient_lab.ipynb)

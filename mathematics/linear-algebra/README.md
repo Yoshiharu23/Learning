@@ -1,5 +1,22 @@
 # 機械学習に必要な線形代数の実装と検算
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#linear-algebra)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[linear_algebra_for_machine_learning.py](experiments/linear_algebra_for_machine_learning.py)
+
+リポジトリのルートで、各テーマの`requirements.txt`に合わせた環境を用意して実行します。
+
+```bash
+python mathematics/linear-algebra/experiments/linear_algebra_for_machine_learning.py
+```
+
+図はテーマ内の`results/<スクリプト名>/`へ保存します。保存先は環境変数`LEARNING_OUTPUT_DIR`で変更でき、対話表示は`LEARNING_SHOW_PLOTS=1`で有効にできます。
+
 『統計的機械学習の数理100問 with Python』の第0章を中心に、機械学習で使う線形代数をPythonで確かめた記録です。
 掃き出し法とGram–Schmidt法を実装し、固有値分解・SVD・最小二乗解を数値で検算しました。
 行列式、階数、固有方向、二次形式を図にし、回帰・Ridge・PCAにつながる性質も整理しています。

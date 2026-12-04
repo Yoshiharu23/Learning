@@ -1,5 +1,22 @@
 # ポテンシャル関数法を双対パーセプトロンとして実装する
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#potential-function)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[potential_function_dual_perceptron.py](experiments/potential_function_dual_perceptron.py)
+
+リポジトリのルートで、各テーマの`requirements.txt`に合わせた環境を用意して実行します。
+
+```bash
+python machine-learning/potential-function-dual-perceptron/experiments/potential_function_dual_perceptron.py
+```
+
+図はテーマ内の`results/<スクリプト名>/`へ保存します。保存先は環境変数`LEARNING_OUTPUT_DIR`で変更でき、対話表示は`LEARNING_SHOW_PLOTS=1`で有効にできます。
+
 『続々・わかりやすいパターン認識 線形から非線形へ』のポテンシャル関数法を学び、ガウス型ポテンシャル関数を用いた双対パーセプトロンとしてNumPyで実装した記録です。
 数式とコードの対応を確認し、学習過程とカーネル幅による挙動の違いを可視化しました。
 

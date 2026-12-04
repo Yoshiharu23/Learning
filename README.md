@@ -1,12 +1,19 @@
 # Learning
 
-数学・機械学習・ソフトウェア開発の学習記録です。分野ごとにテーマをまとめ、各テーマのREADMEから説明・実装・実験結果をたどれる構成にしています。
+数学・機械学習・ソフトウェア開発の学習記録です。
+
+**実験の内容・結果・考察は[実験まとめページ](https://Yoshiharu23.github.io/Learning/)にまとめています。** 実行コードは各テーマの`experiments/*.py`に保存し、既存のJupyter Notebookは参考資料として残しています。Web開発の実装はTypeScriptです。
+
+ページはmainへの更新からGitHub Pagesへ自動公開します。[更新方法・ローカルプレビュー](site/README.md)
 
 ## ディレクトリ構成
 
 ```text
 Learning/
 ├── README.md
+├── site/                                  # Webページの内容・デザイン・更新手順
+├── scripts/                               # ページ生成・初回のNotebook移行
+├── tests/                                 # 記録・コード・リンクの整合性検証
 ├── mathematics/                            # 数学の理論と数値計算
 │   ├── README.md
 │   ├── linear-algebra/                      # 線形代数
@@ -44,6 +51,7 @@ Learning/
 | --- | --- |
 | `README.md` | テーマの概要、学習内容、主な結果、実行方法、参考資料 |
 | `notebooks/` | 数式・コード・実験を順に確認できるJupyter Notebook |
+| `experiments/` | 今後の実行・編集に使うPythonコード |
 | `figures/` | 決定境界、学習履歴などの図や可視化 |
 | `requirements.txt` | 実行に必要なPythonライブラリ |
 | `results/` | 実験設定、評価値、集計結果 |
@@ -52,4 +60,4 @@ Learning/
 | `docs/` | 設計の考え方や実装範囲の説明 |
 | その他のMarkdown | 定理の証明、再現手順、出典などの補足説明 |
 
-分野のREADMEから関心のあるテーマへ進み、テーマのREADMEで概要と結果を確認してからNotebookや補足資料を読む流れを想定しています。
+Webページで目的・方法・結果・考察を読み、対応するPythonコードや詳しい実行手順へ進む流れを想定しています。分野別READMEからも各テーマをたどれます。

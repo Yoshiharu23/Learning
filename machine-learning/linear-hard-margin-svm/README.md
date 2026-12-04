@@ -1,5 +1,22 @@
 # 線形ハードマージンSVMの実装と検証
 
+
+## Webで読む・Pythonで実行する
+
+[実験の内容・結果・考察をWebで読む](https://Yoshiharu23.github.io/Learning/#hard-margin-svm)
+
+今後の実行コードはPythonファイルを編集します。既存Notebookは参考資料として保持しています。
+
+[linear_separable_svm_study_lab.py](experiments/linear_separable_svm_study_lab.py)
+
+リポジトリのルートで、各テーマの`requirements.txt`に合わせた環境を用意して実行します。
+
+```bash
+python machine-learning/linear-hard-margin-svm/experiments/linear_separable_svm_study_lab.py
+```
+
+図はテーマ内の`results/<スクリプト名>/`へ保存します。保存先は環境変数`LEARNING_OUTPUT_DIR`で変更でき、対話表示は`LEARNING_SHOW_PLOTS=1`で有効にできます。
+
 線形分離可能なデータを使い、幾何学的マージンの最大化からSVMの主問題と双対問題を導出した学習記録です。SciPyのSLSQPで双対問題を解き、ラグランジュ乗数から重みとバイアスを復元します。KKT条件を数値で検証し、決定境界とサポートベクトルを可視化します。
 
 続編では、教材用のペア座標上昇法を自作し、双対係数の更新と決定境界の変化を追います。

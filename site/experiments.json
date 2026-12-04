@@ -1,0 +1,698 @@
+{
+  "updated": "2026-12-04",
+  "experiments": [
+    {
+      "slug": "svm-learning-process",
+      "category": "ml",
+      "title": "SVMの学習過程を追う",
+      "evidence": "数値実験",
+      "summary": "双対係数を2つずつ更新し、決定境界が最大マージンへ近づく過程を可視化する。",
+      "finding": "12回のペア更新。SLSQPとの双対目的値の差は約5.88×10⁻¹³。",
+      "purpose": "最適解だけを見るのではなく、係数・境界・目的関数の関係を更新ごとに理解する。",
+      "method": [
+        "線形分離可能な2次元・2クラス、各5点の固定データを使う。",
+        "等式制約を保つ更新方向を導出し、全45ペアから目的値が最も改善するペアを選ぶ。",
+        "SLSQPを別に実行し、両方の最終解のKKT条件と双対ギャップを照合する。"
+      ],
+      "results": {
+        "columns": [
+          "指標",
+          "ペア更新法",
+          "SLSQP"
+        ],
+        "rows": [
+          [
+            "双対目的値",
+            "0.2941176470582353",
+            "0.2941176470588234"
+          ],
+          [
+            "最小機能的マージン",
+            "0.9999990",
+            "0.9999999744"
+          ],
+          [
+            "相補性の最大絶対残差",
+            "3.92×10⁻⁷",
+            "6.65×10⁻⁹"
+          ],
+          [
+            "双対ギャップの絶対値",
+            "5.88×10⁻⁷",
+            "8.57×10⁻⁹"
+          ]
+        ]
+      },
+      "discussion": [
+        "双対実行可能性を保っていても、途中の重みと描画用バイアスが主問題の全制約を満たすとは限らない。緑の輪はその時点で正の双対係数を持つ点を示す。",
+        "ペア選択・停止判定を簡略化した教材用の座標上昇法であり、LIBSVMのSMOそのものではない。結果はこの10点に対する検証である。"
+      ],
+      "figures": [
+        {
+          "path": "machine-learning/linear-hard-margin-svm/figures/learning-process-states.png",
+          "alt": "初期状態から12回目までのSVMの境界とマージン",
+          "caption": "黒線は決定境界、灰色線はマージン、紫の四角は更新したペア。"
+        },
+        {
+          "path": "machine-learning/linear-hard-margin-svm/figures/learning-process-curves.png",
+          "alt": "双対目的値と係数の学習曲線",
+          "caption": "目的値の非減少と、正の係数が3点に残る過程を確認した。"
+        }
+      ],
+      "code": [
+        "machine-learning/linear-hard-margin-svm/experiments/hard_margin_svm_learning_process.py"
+      ],
+      "notebooks": [
+        "machine-learning/linear-hard-margin-svm/notebooks/hard_margin_svm_learning_process.ipynb"
+      ],
+      "report": "machine-learning/linear-hard-margin-svm/learning-process.md",
+      "provenance": "学習過程Notebookの実行出力とlearning-process.md。基礎編とは座標の異なるデータ。"
+    },
+    {
+      "slug": "linear-algebra",
+      "category": "math",
+      "title": "機械学習を支える線形代数",
+      "evidence": "数値実験",
+      "summary": "掃き出し法・直交化を実装し、固有値・SVD・最小二乗解を定義式に戻って検算する。",
+      "finding": "従属列を持つ6×3行列の階数は2。擬似逆とlstsqの係数が一致。",
+      "purpose": "線形代数の計算を回帰・正則化・PCAにつながる性質として理解する。",
+      "method": [
+        "部分ピボット選択を含む掃き出し法とGram–Schmidt法を自作する。",
+        "NumPyの固有値分解・SVDを用い、復元・直交性・階数を検算する。",
+        "行列式による面積変化、固有方向、二次形式を可視化する。"
+      ],
+      "results": {
+        "columns": [
+          "検証",
+          "結果"
+        ],
+        "rows": [
+          [
+            "Vandermondeの行列式と差の積",
+            "ともに48"
+          ],
+          [
+            "3×5行列のrank / nullity",
+            "3 / 2"
+          ],
+          [
+            "Gram–Schmidt",
+            "QᵀQ = I、QR = Aを確認"
+          ],
+          [
+            "重複特徴量への0.5 Iの加算",
+            "固有値0, 28が0.5, 28.5へ変化"
+          ],
+          [
+            "擬似逆による最小二乗係数",
+            "約[0.280433, −0.232975, 0.047458]"
+          ]
+        ]
+      },
+      "discussion": [
+        "分解結果を眺めるだけでなく、復元や直交性の式に代入して検算する。列の符号の違いと計算の誤りも区別できる。",
+        "掃き出し法・直交化は学習用で、判定には固定の絶対閾値を使う。悪条件行列への頑健性は今後の検証課題である。"
+      ],
+      "figures": [
+        {
+          "path": "mathematics/linear-algebra/figures/quadratic-forms.png",
+          "alt": "正定値・非負定値・不定行列の二次形式",
+          "caption": "固有値の符号と二次形式の形を対応づける。"
+        }
+      ],
+      "code": [
+        "mathematics/linear-algebra/experiments/linear_algebra_for_machine_learning.py"
+      ],
+      "notebooks": [
+        "mathematics/linear-algebra/notebooks/linear_algebra_for_machine_learning.ipynb"
+      ],
+      "report": "mathematics/linear-algebra/README.md",
+      "provenance": "『統計的機械学習の数理100問 with Python』第0章を中心とした学習記録。書誌情報と補足は詳細記録に記載。"
+    },
+    {
+      "slug": "convex-qp",
+      "category": "math",
+      "title": "凸二次計画・KKT条件・双対性",
+      "evidence": "数値実験",
+      "summary": "線形制約で囲まれた領域への射影を、主問題と双対問題から別々に解く。",
+      "finding": "辺・頂点・内部に解が来る4ケースでKKT条件を確認。目的値の差は最大約2.78×10⁻¹³。",
+      "purpose": "制約が効くことの意味を、最適点の位置とラグランジュ乗数の両面から理解する。",
+      "method": [
+        "目的関数を中心cからの二乗距離の半分とし、3つの線形不等式を課す。",
+        "停留条件から主変数を双対変数で表し、SLSQPで主・双対を独立に解く。",
+        "中心を変えて、正の乗数を持つ制約と最適点の関係を確認する。"
+      ],
+      "results": {
+        "columns": [
+          "ケース",
+          "中心c",
+          "最適点",
+          "最小値"
+        ],
+        "rows": [
+          [
+            "例題A.2",
+            "(2, 4)",
+            "(1, 3)",
+            "1"
+          ],
+          [
+            "例題A.3 f₁",
+            "(5, 1)",
+            "(3, 1)",
+            "2"
+          ],
+          [
+            "例題A.3 f₂",
+            "(1, 1)",
+            "(1, 1)",
+            "0"
+          ],
+          [
+            "自主実験",
+            "(4, 0)",
+            "(3, 1)",
+            "1"
+          ]
+        ]
+      },
+      "discussion": [
+        "中心が領域の内部にある場合は中心自体が最適点になる。辺や頂点への射影では、対応する制約の乗数が正になる。",
+        "最適点の可視化とKKT条件の数値検証を組み合わせることで、SVMの双対問題へつながる理解を整理した。"
+      ],
+      "figures": [
+        {
+          "path": "mathematics/convex-quadratic-programming/figures/projection-vertex.png",
+          "alt": "実行可能領域と頂点への射影",
+          "caption": "例題A.3 f₁では、第1・第3制約の交点が最適点。"
+        }
+      ],
+      "code": [
+        "mathematics/convex-quadratic-programming/experiments/convex_qp_kkt_duality_textbook_lab.py"
+      ],
+      "notebooks": [
+        "mathematics/convex-quadratic-programming/notebooks/convex_qp_kkt_duality_textbook_lab.ipynb"
+      ],
+      "report": "mathematics/convex-quadratic-programming/README.md",
+      "provenance": "既存の凸二次計画Notebookと実行結果。例題番号は元の学習時の参照。"
+    },
+    {
+      "slug": "perceptron",
+      "category": "ml",
+      "title": "パーセプトロンの幾何と収束",
+      "evidence": "数値実験 / 証明",
+      "summary": "距離・射影・勾配・更新回数をつなげ、主形式と双対形式を照合する。",
+      "finding": "5回の更新で重み(3, 2)を得た。今回の分離方向による更新回数の上界は65。",
+      "purpose": "誤分類点の更新が何を改善するのかと、線形分離可能な場合の収束の理由を理解する。",
+      "method": [
+        "2次元の5点を、初期重み0・切片なし・学習率1で順番に処理する。",
+        "距離の公式と射影、解析勾配と中心差分、収束証明中の不等式を比較する。",
+        "正の学習率5種類と、同じ入力に逆ラベルを付けた非分離例も調べる。"
+      ],
+      "results": {
+        "columns": [
+          "確認項目",
+          "結果"
+        ],
+        "rows": [
+          [
+            "境界までの距離",
+            "3通りの計算で2"
+          ],
+          [
+            "誤分類点の勾配",
+            "解析・数値微分ともに(−2, −1)"
+          ],
+          [
+            "5点の学習",
+            "5回更新し、3周目で更新なし"
+          ],
+          [
+            "双対係数",
+            "(1, 1, 2, 0, 1)。主形式のスコアと全ステップで一致"
+          ],
+          [
+            "非分離例",
+            "12周・24回更新し、2状態を往復"
+          ]
+        ]
+      },
+      "discussion": [
+        "固定した順序と初期重み0では、試した正の学習率の違いは重みのスケールに現れ、更新回数は同じだった。一般の条件すべてへの主張とは区別する。",
+        "線形分離できない例には収束定理の前提がなく、上限回数で打ち切ることと収束することを分けて考える。証明の詳細は元記録の収束定理ノートを参照。"
+      ],
+      "figures": [
+        {
+          "path": "machine-learning/perceptron/figures/convergence-bound.png",
+          "alt": "収束定理の射影とノルムの不等式",
+          "caption": "R = √5、γ = 1/√13を使った上界65と、各更新の関係を確認。"
+        }
+      ],
+      "code": [
+        "machine-learning/perceptron/experiments/perceptron_geometry_convergence_gradient_lab.py"
+      ],
+      "notebooks": [
+        "machine-learning/perceptron/notebooks/perceptron_geometry_convergence_gradient_lab.ipynb"
+      ],
+      "report": "machine-learning/perceptron/README.md",
+      "provenance": "8つの実験と、同ディレクトリのperceptron_convergence_theorem.md。"
+    },
+    {
+      "slug": "potential-function",
+      "category": "ml",
+      "title": "ポテンシャル関数法と双対パーセプトロン",
+      "evidence": "数値実験",
+      "summary": "ガウス型カーネルによる非線形分類を実装し、カーネル幅と学習過程を比較する。",
+      "finding": "σ=2.0では4エポック・12回の更新で学習点260点を分類。寄与する点は11点。",
+      "purpose": "識別関数の各項と係数更新をコードに対応づけ、非線形境界が作られる過程を確認する。",
+      "method": [
+        "4つの正規分布から各65点を生成する。乱数seedは42、学習順序は固定。",
+        "グラム行列を計算し、誤分類またはスコア0の点の係数を1増やす。独立したバイアス項は持たない。",
+        "σを変えるごとに係数を0へ戻して学習する。"
+      ],
+      "results": {
+        "columns": [
+          "σ",
+          "エポック",
+          "寄与点数",
+          "学習正解率"
+        ],
+        "rows": [
+          [
+            "0.2",
+            "2",
+            "4",
+            "100%"
+          ],
+          [
+            "1.0",
+            "2",
+            "4",
+            "100%"
+          ],
+          [
+            "2.0",
+            "4",
+            "11",
+            "100%"
+          ],
+          [
+            "4.0",
+            "28",
+            "16",
+            "100%"
+          ]
+        ]
+      },
+      "discussion": [
+        "同じ学習正解率でも境界の形と更新履歴は異なる。独立テストは実施していないため、汎化性能の優劣は判断できない。",
+        "共分散行列は人工データを生成するための設定であり、学習によって最適化する対象は双対係数である。"
+      ],
+      "figures": [
+        {
+          "path": "machine-learning/potential-function-dual-perceptron/figures/sigma-comparison.png",
+          "alt": "カーネル幅σを変えた4つの決定境界",
+          "caption": "学習点への適合が同じでも、識別境界の形は変わる。"
+        }
+      ],
+      "code": [
+        "machine-learning/potential-function-dual-perceptron/experiments/potential_function_dual_perceptron.py"
+      ],
+      "notebooks": [
+        "machine-learning/potential-function-dual-perceptron/notebooks/potential_function_dual_perceptron.ipynb"
+      ],
+      "report": "machine-learning/potential-function-dual-perceptron/README.md",
+      "provenance": "石井健一郎・前田英作『続々・わかりやすいパターン認識 線形から非線形へ』をもとにした学習記録。標本数・乱数等は独自設定。"
+    },
+    {
+      "slug": "hard-margin-svm",
+      "category": "ml",
+      "title": "ハードマージンSVMの導出と検算",
+      "evidence": "数値実験",
+      "summary": "マージン最大化から主・双対問題を導き、SLSQPと線形SVCで最適解を照合する。",
+      "finding": "KKT条件を検算し、大きなCの線形SVCと係数・バイアスが許容誤差10⁻³以内で一致。",
+      "purpose": "幾何学的マージン、双対変数、サポートベクトルの意味を数式と数値で確かめる。",
+      "method": [
+        "線形分離可能な2次元・2クラス各5点を使用する。",
+        "SLSQPで双対問題を解き、乗数から重み・バイアスを復元する。",
+        "C=10⁵の線形SVCおよび同じ点のパーセプトロンと比較する。"
+      ],
+      "results": {
+        "columns": [
+          "項目",
+          "結果"
+        ],
+        "rows": [
+          [
+            "重みw / バイアス",
+            "(0.425532, 0.141844) / −0.205674"
+          ],
+          [
+            "サポートベクトル（1始まり）",
+            "1、4、10番"
+          ],
+          [
+            "片側マージン / 両側の幅",
+            "2.2294 / 4.4588"
+          ],
+          [
+            "相補性の最大絶対残差",
+            "約1.78×10⁻⁸"
+          ],
+          [
+            "主・双対目的値の差",
+            "約2.44×10⁻⁸"
+          ]
+        ]
+      },
+      "discussion": [
+        "パーセプトロンでも分離できるが、この実験の片側マージンは1.3741で、最大マージンの境界とは一致しない。",
+        "SVCはソフトマージンの実装なので、大きなCを置いた比較である。学習過程の続編とはデータの座標が異なる。"
+      ],
+      "figures": [
+        {
+          "path": "machine-learning/linear-hard-margin-svm/figures/decision-boundary.png",
+          "alt": "線形SVMの決定境界と3点のサポートベクトル",
+          "caption": "決定境界とマージン、正の乗数を持つ点を確認する。"
+        }
+      ],
+      "code": [
+        "machine-learning/linear-hard-margin-svm/experiments/linear_separable_svm_study_lab.py"
+      ],
+      "notebooks": [
+        "machine-learning/linear-hard-margin-svm/notebooks/linear_separable_svm_study_lab.ipynb"
+      ],
+      "report": "machine-learning/linear-hard-margin-svm/README.md",
+      "provenance": "ハードマージンSVM基礎編の実行結果とREADME。"
+    },
+    {
+      "slug": "soft-margin-svm",
+      "category": "ml",
+      "title": "ソフトマージンSVMと正則化パラメータ",
+      "evidence": "数値実験",
+      "summary": "スラック・ヒンジ損失・双対係数の上限をつなげ、Cによる境界の変化を調べる。",
+      "finding": "同じ400点でCを0.1から10へ変えると、違反数は163から141、マージン幅は1.3920から1.1606へ。",
+      "purpose": "完全には分離できないデータに対して、違反の許容とマージンの関係を理解する。",
+      "method": [
+        "同じ座標に逆ラベルを持つ1次元5点で、主・双対問題を個別に解きKKT条件を調べる。",
+        "make_moonsで400点を生成し、線形SVCのCを変えて比較する。",
+        "2点の例で等式制約を保つペア更新を計算する。"
+      ],
+      "results": {
+        "columns": [
+          "C",
+          "SV数",
+          "マージン違反数",
+          "学習誤分類数",
+          "両側の幅"
+        ],
+        "rows": [
+          [
+            "0.1",
+            "166",
+            "163",
+            "67",
+            "1.3920"
+          ],
+          [
+            "10",
+            "144",
+            "141",
+            "66",
+            "1.1606"
+          ]
+        ]
+      },
+      "discussion": [
+        "5点・C=1の例はw=2/3、バイアス=−1/3、主・双対目的値が約2.2222となり、双対ギャップの絶対値は約6.13×10⁻¹⁴だった。",
+        "Cを大きくすると違反を抑える傾向が見られたが、この表は学習データでの評価である。テスト誤差や非線形カーネルの比較は含まない。"
+      ],
+      "figures": [
+        {
+          "path": "machine-learning/soft-margin-svm/figures/compare-c.png",
+          "alt": "Cが0.1と10の場合の線形SVMの比較",
+          "caption": "同じデータで、正則化パラメータによる境界とマージンの変化を比較。"
+        }
+      ],
+      "code": [
+        "machine-learning/soft-margin-svm/experiments/soft_margin_svm_study_lab.py"
+      ],
+      "notebooks": [
+        "machine-learning/soft-margin-svm/notebooks/soft_margin_svm_study_lab.ipynb"
+      ],
+      "report": "machine-learning/soft-margin-svm/README.md",
+      "provenance": "ソフトマージンSVMの実行結果とREADME。"
+    },
+    {
+      "slug": "regularization",
+      "category": "ml",
+      "title": "Ridge・Lassoの実装と交差検証",
+      "evidence": "数値実験",
+      "summary": "固有値・劣微分・係数パスを確認し、前処理を含むCVと独立テストで評価する。",
+      "finding": "Lassoの1標準誤差ルールで非ゼロ係数が6個から4個へ。疎・密の人工データでもMSEを比較。",
+      "purpose": "正則化の最適化、変数選択、予測性能を分けて理解し、数式のλとライブラリの規約を対応づける。",
+      "method": [
+        "Ridgeを線形方程式として、Lassoをソフト閾値と座標降下法で実装する。",
+        "版を固定したBostonHousingの6特徴量を学習用に用い、前処理を各fold内でfitする10-fold CVを行う。",
+        "人工データは学習80点・テスト400点・60特徴量。seed=3の1回の比較である。"
+      ],
+      "results": {
+        "columns": [
+          "条件",
+          "Lasso",
+          "Ridge"
+        ],
+        "rows": [
+          [
+            "疎な真の係数：テストMSE",
+            "1.2214",
+            "5.3252"
+          ],
+          [
+            "密な真の係数：テストMSE",
+            "2.3399",
+            "2.6258"
+          ],
+          [
+            "Boston：CV最小の平均MSE",
+            "25.6086",
+            "25.5812"
+          ],
+          [
+            "Lasso CV最小 → 1SEの非ゼロ数",
+            "6 → 4",
+            "—"
+          ]
+        ]
+      },
+      "discussion": [
+        "この密な人工データでもLassoのMSEが小さかった。一般論に合わせて結果を読み替えず、単一seed・有限の候補λでの観測として残す。",
+        "変数数を減らすことと予測性能を維持することは別である。標準化による情報漏洩を防ぎ、Ridgeではalpha=Nλ、Lassoではalpha=λという規約も確認する。",
+        "BostonHousingは元資料との比較を目的とした歴史的な学習データであり、掲載値はその設定に限定する。"
+      ],
+      "figures": [
+        {
+          "path": "machine-learning/regularization/figures/cross-validation.png",
+          "alt": "LassoのCV誤差と1標準誤差ルール",
+          "caption": "最小誤差のλと、より強く正則化する1SEのλを比較する。"
+        }
+      ],
+      "code": [
+        "machine-learning/regularization/experiments/ridge_lasso_regularization.py"
+      ],
+      "notebooks": [
+        "machine-learning/regularization/notebooks/ridge_lasso_regularization.ipynb"
+      ],
+      "report": "machine-learning/regularization/README.md",
+      "provenance": "既存のresults/summary.json、保存図、Notebook。CSVの出典とハッシュ、元の検証環境は詳細記録に保存。"
+    },
+    {
+      "slug": "world-model",
+      "category": "projects",
+      "title": "物体中心の世界モデルと意味・位置分離",
+      "evidence": "保存ログ / 元資料の報告値",
+      "summary": "Slot Attention、SAVi型ベースライン、意味・位置を分ける動画モデルの3実装を整理する。",
+      "finding": "静止画モデルは64動画のCSVを再集計。動画モデルの比較は、対応する生ログ未確認の報告値として扱う。",
+      "purpose": "画像を物体ごとのスロットへ分解し、動画での追跡や表現分離をどう評価するかを学ぶ。",
+      "method": [
+        "MOVi-A、128×128画像、7スロット・64次元。静止画モデルと動画モデルで学習・評価条件は異なる。",
+        "保存された静止画Slot AttentionのCSVと学習ログをPython標準ライブラリで再集計する。",
+        "SAVi型ではPredict→Correct、分離モデルでは意味・4次元位置・分離デコーダ・EMA等を実装する。"
+      ],
+      "results": {
+        "columns": [
+          "出典・指標",
+          "値"
+        ],
+        "rows": [
+          [
+            "保存CSV：評価動画数",
+            "64"
+          ],
+          [
+            "保存CSV：動画別swap率の単純平均",
+            "0.2148"
+          ],
+          [
+            "保存CSV：全swap数 ÷ 全対象遷移数",
+            "0.2406"
+          ],
+          [
+            "保存CSV：時間的consistency IoUの平均",
+            "0.8713"
+          ],
+          [
+            "学習ログ：50,000 stepのloss",
+            "0.002295"
+          ],
+          [
+            "元README報告：通常評価 Baseline / 分離モデルのID swap",
+            "0.3789 / 0.0567"
+          ],
+          [
+            "元README報告：通常評価 Baseline / 分離モデルのmatched IoU",
+            "0.1667 / 0.5683"
+          ],
+          [
+            "元README報告：20バッチ評価 Baseline / 分離モデルのID swap",
+            "0.3525 / 0.0185"
+          ],
+          [
+            "元README報告：20バッチ評価 Baseline / 分離モデルのmatched IoU",
+            "0.1645 / 0.6759"
+          ]
+        ]
+      },
+      "discussion": [
+        "consistency IoUは追跡したスロットの時間的整合性であり、GTに対するセグメンテーションIoUではない。高い値だけで正しい物体分離とは判断できない。",
+        "静止画モデルとSAVi型モデルではID swapの定義が異なり、数値を横並びにして優劣を比較できない。SAViの比較値に対応する評価CSVは未確認で、今回GPU学習・再推論は実施していない。",
+        "長期評価にはmodel.baseを使うセルや評価関数の再定義がある。条件を固定した再評価、複数seed、分離成分のアブレーションが次の課題となる。"
+      ],
+      "figures": [
+        {
+          "path": "projects/world-model-2025/figures/recon_step050000.png",
+          "alt": "静止画Slot Attentionの学習後の入力・再構成・スロット",
+          "caption": "保存済みの50,000ステップ後の図。SAViや分離モデルの出力ではない。"
+        },
+        {
+          "path": "projects/world-model-2025/figures/loss_curve.png",
+          "alt": "Slot Attentionの保存学習loss",
+          "caption": "学習lossの変化。検証lossには有限値の記録がなく、検証性能の改善は確認できない。"
+        }
+      ],
+      "code": [
+        "projects/world-model-2025/experiments/SlotAttention_MOVi_A.py",
+        "projects/world-model-2025/experiments/SAVi_MOVi_A_baseline.py",
+        "projects/world-model-2025/experiments/SAVi_MOVi_A_disentangled.py"
+      ],
+      "notebooks": [
+        "projects/world-model-2025/notebooks/SlotAttention_MOVi_A.ipynb",
+        "projects/world-model-2025/notebooks/SAVi_MOVi_A_baseline.ipynb",
+        "projects/world-model-2025/notebooks/SAVi_MOVi_A_disentangled.ipynb"
+      ],
+      "report": "projects/world-model-2025/README.md",
+      "provenance": "保存CSV・summary.jsonと元リポジトリ77df2fbのREADME報告値。由来と再現性の制約はSOURCE.md・REPRODUCIBILITY.mdに記録。"
+    },
+    {
+      "slug": "web-development",
+      "category": "software",
+      "title": "Webアプリケーションの設計・実装・検証",
+      "evidence": "動作サンプル",
+      "summary": "画面・API・入力検証を分け、架空のタスク管理アプリで一連の操作を確認する。",
+      "finding": "TypeScript・React・Next.jsでCRUDを実装。既存の記録では単体7件・ブラウザ6件が通過。",
+      "purpose": "Web開発で学んだ設計と検証を、具体的なサービス情報を伏せた小さな実装で示す。",
+      "method": [
+        "フォーム・一覧・検索・通信状態をReactで実装する。",
+        "Next.jsのAPIで実行時の入力検証を行い、プロセスメモリへ保存する。",
+        "型検査、ビルド、PC・スマートフォン幅での操作を検証する。"
+      ],
+      "results": {
+        "columns": [
+          "確認対象",
+          "掲載済みの検証結果"
+        ],
+        "rows": [
+          [
+            "型検査・ビルド",
+            "成功"
+          ],
+          [
+            "入力検証などの単体テスト",
+            "7件成功"
+          ],
+          [
+            "CRUD・異常系・再送信のブラウザテスト",
+            "6件成功"
+          ],
+          [
+            "認証・DB・権限管理",
+            "学習内容を設計ノートに整理。公開デモには未実装"
+          ]
+        ]
+      },
+      "discussion": [
+        "型があることと外部入力が正しいことは別なので、APIの境界で検証する。UIとデータ処理を分けると単体でも確認しやすい。",
+        "デモはローカル用で、再起動により初期化される。元のサービス名・用途・接続先は掲載せず、架空のデータで再構成している。GitHub Pagesではこの記録を公開し、サーバーが必要なデモ本体はローカルで実行する。"
+      ],
+      "figures": [
+        {
+          "path": "software-development/web-development/figures/task-board.png",
+          "alt": "架空のタスク管理アプリの画面",
+          "caption": "公開用に作り直したTask Board。元サービスの画面ではない。"
+        }
+      ],
+      "code": [],
+      "notebooks": [],
+      "source_directory": "software-development/web-development/demo",
+      "report": "software-development/web-development/README.md",
+      "provenance": "公開用Web開発記録。テスト数は2026-11-21の既存検証結果であり、今回のページ作成時に再実行したものではない。"
+    },
+    {
+      "slug": "ml-project-structure",
+      "category": "software",
+      "title": "MLプロジェクトの構成と開発の流れ",
+      "evidence": "設計例",
+      "summary": "学習・評価・推論の責務を分け、設定・実験・採用モデルをたどれる構成を考える。",
+      "finding": "特徴量変換の共有と、実験IDを介したコード・設定・モデルの対応を整理。",
+      "purpose": "Notebook内で完結していた実験を、変更・比較・推論につなげられる構成へ整理する。",
+      "method": [
+        "架空の判定タスクを題材に、データ準備・学習・評価・推論を分離する。",
+        "時系列で学習・検証・テストを分け、前処理は学習データだけでfitする。",
+        "設定の版、実験ID、コミット、成果物、採用状態を記録する。"
+      ],
+      "results": {
+        "columns": [
+          "設計した責務",
+          "配置"
+        ],
+        "rows": [
+          [
+            "学習・推論で共通の変換",
+            "src/"
+          ],
+          [
+            "入力項目と入出力契約",
+            "features/・contracts/"
+          ],
+          [
+            "実験条件と記録",
+            "configs/・experiments/runs/"
+          ],
+          [
+            "採用モデルと判断根拠",
+            "model_registry/・docs/decisions/"
+          ]
+        ]
+      },
+      "discussion": [
+        "同じ特徴量変換を学習と推論で共有し、モデル採用の根拠を実験記録からたどれるようにする。",
+        "これは構成と開発手順の設計例であり、データ・設定・実験値は架空である。実測のモデル性能としては扱わない。"
+      ],
+      "figures": [],
+      "code": [],
+      "notebooks": [],
+      "report": "machine-learning/ml-project-structure/README.md",
+      "provenance": "既存のMLプロジェクト構成の設計メモ。実験値の記入例は実績ではないため、本ページに性能値は転載していない。"
+    }
+  ]
+}

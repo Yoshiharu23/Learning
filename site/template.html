@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yoshiharu23の学習・実験記録。数学、機械学習、世界モデル、Web開発の目的・方法・結果・考察をPythonコードとともにまとめています。">
+  <meta name="theme-color" content="#152b38">
+  <title>Learning | Yoshiharu23の実験記録</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Y</span><span>Learning<span class="brand-subtitle">Yoshiharu23 / 実験記録</span></span></a>
+    <details class="contents" open>
+      <summary>このページの記録</summary>
+      <nav aria-label="実験の目次">{{NAVIGATION}}</nav>
+    </details>
+    <a class="repository-link" href="https://github.com/Yoshiharu23/Learning">GitHubリポジトリ</a>
+  </aside>
+  <main id="main">
+    <div class="topline" id="top"><span>LEARNING JOURNAL</span><span>更新 {{UPDATED}}</span></div>
+    <header class="hero">
+      <p class="eyebrow">理論を学び、実装し、確かめる。</p>
+      <h1>学びを、<br><span>実験の記録に。</span></h1>
+      <p class="hero-description">数学から機械学習、モデルとWebの実装まで。<br class="desktop-break">取り組んだ内容と結果、そこから考えたことをまとめています。</p>
+      <div class="hero-links"><a class="button" href="#journal">実験を読む</a><a href="https://github.com/Yoshiharu23/Learning">コードを見る</a></div>
+      <dl class="stats"><div><dt>学習・実験記録</dt><dd>{{COUNT}}<span>件</span></dd></div><div><dt>Pythonコード</dt><dd>{{PYTHON_COUNT}}<span>本</span></dd></div><div><dt>学習分野</dt><dd>4<span>分野</span></dd></div></dl>
+    </header>
+    <section class="featured" aria-labelledby="featured-heading">
+      <div class="featured-copy"><p class="eyebrow">実装から見えてきたこと</p><h2 id="featured-heading">「解が出た」の<br>その先を確かめる。</h2><p>SVMの双対係数をペアで更新し、境界と目的関数の変化を追いました。数値が一致するだけでなく、制約とKKT条件も検証しています。</p><a href="#svm-learning-process">SVMの学習過程を読む</a></div>
+      <figure><img src="media/machine-learning/linear-hard-margin-svm/figures/learning-process-curves.png" alt="12回の更新に伴う双対目的関数の増加と各係数の推移" width="1430" height="492"><figcaption>10点の固定データで、自作の更新法をSLSQPと照合。</figcaption></figure>
+    </section>
+    <section class="journal" id="journal" aria-labelledby="journal-heading">
+      <div class="journal-heading"><div><p class="eyebrow">EXPERIMENTS & NOTES</p><h2 id="journal-heading">実験と学習の記録</h2></div><p>目的・方法・結果・考察</p></div>
+      <div class="tools" hidden>
+        <div class="search-wrap"><label for="search">記録を検索</label><input id="search" type="search" placeholder="例：SVM、固有値、再構成" autocomplete="off"></div>
+        <div class="filters" role="group" aria-label="分野で絞り込み">{{FILTERS}}</div>
+        <div class="results-toolbar"><p id="result-count" role="status" aria-live="polite">{{COUNT}}件の記録</p><button id="expand-all" type="button">表示中の詳細をすべて開く</button></div>
+      </div>
+      <noscript><p>各記録の見出しから詳細を開いて読むことができます。</p></noscript>
+      <p class="no-results" hidden>該当する記録がありません。キーワードや分野を変更してください。</p>
+      <div class="records">{{CONTENT}}</div>
+    </section>
+    <section class="about" aria-labelledby="about-heading"><p class="eyebrow">ABOUT THIS JOURNAL</p><h2 id="about-heading">結果と、その条件を残す。</h2><p>学習データへの適合と汎化性能、保存ログの再集計と新しい実験、実測値と設計例を区別して記録しています。掲載値の条件・出典・限界は各記録に記載しました。</p><p>実行コードはPythonとして保存し、元のNotebookは参考資料として残しています。Web開発のサンプルはTypeScriptです。</p></section>
+    <footer><span>Yoshiharu23 / Learning</span><a href="https://github.com/Yoshiharu23/Learning">GitHub</a><a href="#top">ページの先頭へ</a></footer>
+  </main>
+</body>
+</html>
